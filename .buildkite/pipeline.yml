@@ -32,8 +32,8 @@ steps:
               #- "nnlib(dropout,upsample)"
               - "flux"
         # agents:
-          # queue: "benchmark"
-          # cuda: "*"
+          # queue: "cuda"
+          # benchmark: "*"
         if: build.message !~ /\[skip benchmark\]/
         timeout_in_minutes: 80
 
@@ -61,8 +61,7 @@ steps:
           cat benchmark/report.md && cp benchmark/report.md comment.txt
           buildkite-agent artifact upload comment.txt
         # agents:
-        #   queue: "juliagpu"
-        #   cuda: "*"
+        #   queue: "cuda"
         if: build.message !~ /\[skip mergereport\]/
         timeout_in_minutes: 30
 
